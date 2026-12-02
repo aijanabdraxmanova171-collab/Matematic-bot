@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART ASSISTANT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#07152f,#123d70);
+  color: white;
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 25px 10px;
+  background: #061126;
+  border-bottom: 2px solid #168bff;
+}
+
+header h1 {
+  color: #35a5ff;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #10294a;
+  border: 1px solid #267acb;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 5px 20px #0005;
+}
+
+button {
+  background: #168bff;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 17px;
+  margin: 7px 0;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+  text-align: center;
+}
+
+.result {
+  font-size: 24px;
+  color: #45c6ff;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.back {
+  background: #344d6b;
+}
+
+footer {
+  padding: 20px;
+  color: #91bde7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 SMART ASSISTANT</h1>
+  <p>ТВОЙ УМНЫЙ ПОМОЩНИК</p>
+</header>
+
+<main>
+
+<!-- ГЛАВНОЕ МЕНЮ -->
+<div id="home" class="page active">
+  <div class="card">
+    <h2>Добро пожаловать!</h2>
+    <p>Я SMART ASSISTANT — твой цифровой помощник.</p>
+  </div>
+
+  <button onclick="showPage('about')">
+    👤 Информация обо мне
+  </button>
+
+  <button onclick="showPage('calculator')">
+    🧮 Математические действия
+  </button>
+</div>
+
+<!-- ИНФОРМАЦИЯ -->
+<div id="about" class="page">
+  <div class="card">
+    <h2>🤖 Обо мне</h2>
+    <p>Меня зовут SMART ASSISTANT.</p>
+    <p>Я простая компьютерная программа.</p>
+    <p>Моя версия: 1.0</p>
+    <p>Я умею складывать и вычитать числа.</p>
+    <p>Я создан с помощью HTML, CSS и JavaScript.</p>
+  </div>
+  <button class="back" onclick="showPage('home')">
+    ← Назад
+  </button>
+</div>
+
+<!-- КАЛЬКУЛЯТОР -->
+<div id="calculator" class="page">
+  <div class="card">
+    <h2>🧮 Калькулятор</h2>
+
+    <input type="number" id="num1" placeholder="Первое число">
+    <input type="number" id="num2" placeholder="Второе число">
+
+    <button onclick="calculate('+')">
+      ➕ Сложить
+    </button>
+
+    <button onclick="calculate('-')">
+      ➖ Вычесть
+    </button>
+
+    <div class="result" id="result">
+      Результат появится здесь
+    </div>
+  </div>
+
+  <button class="back" onclick="showPage('home')">
+    ← Назад
+  </button>
+</div>
+
+</main>
+
+<footer>
+  SMART ASSISTANT © 2026
+</footer>
+
+<script>
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+}
+
+function calculate(operation) {
+  const a = document.getElementById('num1').value;
+  const b = document.getElementById('num2').value;
+  const result = document.getElementById('result');
+
+  if (a === '' || b === '') {
+    result.textContent = 'Введите оба числа!';
+    return;
+  }
+
+  const x = Number(a);
+  const y = Number(b);
+
+  if (!Number.isFinite(x) || !Number.isFinite(y)) {
+    result.textContent = 'Введите правильные числа!';
+    return;
+  }
+
+  let answer;
+
+  if (operation === '+') {
+    answer = x + y;
+  } else {
+    answer = x - y;
+  }
+
+  result.textContent = 'Ответ: ' + answer;
+}
+
+</script>
+
+</body>
+</html>
